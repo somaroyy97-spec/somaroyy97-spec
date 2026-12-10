@@ -43,6 +43,8 @@
 <a href="https://www.linkedin.com/in/soma-roy009/">L I N K E D I N</a>
 &nbsp;&nbsp; / &nbsp;&nbsp;
 <a href="mailto:somaroyy97@gmail.com">E M A I L</a>
+&nbsp;&nbsp; / &nbsp;&nbsp;
+<a href="https://linktr.ee/somaroyy"><img src="https://cdn.simpleicons.org/linktree/FFFFFF" width="16" height="16" alt="Linktree logo"/> L I N K T R E E</a>
 
 <br/><br/>
 
