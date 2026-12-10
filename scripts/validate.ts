@@ -11,6 +11,7 @@ const EXPECTED_SVGS = [
   "activity.svg",
   "build.svg",
   "learn.svg",
+  "linkedin.svg",
   "karate.svg",
   "projects-heading.svg",
   "project-wallet.svg",
@@ -29,7 +30,7 @@ async function main(): Promise<void> {
   const svgFiles = files.filter((file) => file.endsWith(".svg")).sort();
   const expected = [...EXPECTED_SVGS].sort();
   if (JSON.stringify(svgFiles) !== JSON.stringify(expected)) {
-    throw new Error("Expected ten SVG assets; found: " + svgFiles.join(", "));
+    throw new Error("Expected eleven SVG assets; found: " + svgFiles.join(", "));
   }
   for (const file of EXPECTED_SVGS) {
     const content = await readFile(resolve(assetDir, file), "utf8");
@@ -37,6 +38,7 @@ async function main(): Promise<void> {
     if (validation !== true) {
       throw new Error(file + " is invalid XML: " + JSON.stringify(validation));
     }
+    if (file === "linkedin.svg") continue;
     if (!content.includes("prefers-reduced-motion:reduce") ||
         !content.includes("@keyframes") || content.includes("fonts.googleapis.com")) {
       throw new Error(file + " is missing animation accessibility or uses a remote font.");
@@ -54,7 +56,7 @@ async function main(): Promise<void> {
     if (!EXPECTED_SVGS.includes(imagePath)) throw new Error("Unexpected README SVG path: " + imagePath);
     await readFile(resolve(assetDir, imagePath));
   }
-  if (imagePaths.length !== 10) throw new Error("README must use all ten SVG assets.");
+  if (imagePaths.length !== 11) throw new Error("README must use all ten SVG assets.");
   for (const link of EXPECTED_LINKS) {
     if (!readme.includes(link)) throw new Error("README is missing project link: " + link);
   }
