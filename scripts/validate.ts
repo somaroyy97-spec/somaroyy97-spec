@@ -71,11 +71,15 @@ async function main(): Promise<void> {
       dataset.totalContributions !== calculatedTotal) {
     throw new Error("Contribution data did not pass the identity, coverage, and total checks.");
   }
-  const avatar = await sharp(await readFile(resolve(ROOT, "data", "avatar.png"))).metadata();
-  if (avatar.format !== "png" || !avatar.width || !avatar.height) {
+  const suppliedAvatar = await sharp(await readFile(resolve(assetDir, "avatar.jpg"))).metadata();
+  if (suppliedAvatar.format !== "jpeg" || !suppliedAvatar.width || !suppliedAvatar.height) {
+    throw new Error("Supplied avatar is not a valid JPEG image.");
+  }
+  const cachedAvatar = await sharp(await readFile(resolve(ROOT, "data", "avatar.png"))).metadata();
+  if (cachedAvatar.format !== "png" || !cachedAvatar.width || !cachedAvatar.height) {
     throw new Error("Cached GitHub avatar is not a valid PNG.");
   }
-  console.log("Validated ten SVG files, all README image links, project URLs, real contribution totals, and the avatar PNG.");
+  console.log("Validated ten SVG files, README links, project URLs, real contribution totals, and both avatar images.");
 }
 
 main().catch((error: unknown) => {
