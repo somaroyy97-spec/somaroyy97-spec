@@ -1,0 +1,23 @@
+{
+  "name": "somaroyy97-spec-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "generate": "tsx scripts/generate.ts",
+    "validate": "tsx scripts/validate.ts",
+    "build": "npm run check && npm run generate && npm run validate"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "fast-xml-parser": "5.12.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
