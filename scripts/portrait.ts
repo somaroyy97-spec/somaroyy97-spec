@@ -4,8 +4,8 @@ import sharp from "sharp";
 import { cardSurface, COLORS, escapeXml, FONT, svgDocument } from "./design-tokens.js";
 
 const HEIGHT = 260;
-const COLS = 70;
-const RAMP = " .:-=+*#%@";
+const COLS = 90;
+const RAMP = " .,:-=+*#%@";
 
 export async function createAsciiPortrait(): Promise<string[]> {
   const image = await readFile(resolve(process.cwd(), "data", "avatar.png"));
@@ -27,14 +27,15 @@ export async function createAsciiPortrait(): Promise<string[]> {
   }
   if (maxX <= minX || maxY <= minY) throw new Error("Avatar crop did not contain a visible portrait.");
 
-  const margin = Math.round(Math.max(maxX - minX, maxY - minY) * 0.035);
+  const margin = Math.round(Math.max(maxX - minX, maxY - minY) * 0.02);
   const left = Math.max(0, minX - margin);
   const top = Math.max(0, minY - margin);
   const right = Math.min(source.info.width - 1, maxX + margin);
-  const bottom = Math.min(source.info.height - 1, maxY + margin);
+  const portraitBottom = Math.round(minY + (maxY - minY) * 0.72);
+  const bottom = Math.min(source.info.height - 1, portraitBottom + margin);
   const cropWidth = right - left + 1;
   const cropHeight = bottom - top + 1;
-  const glyphRatio = 0.44;
+  const glyphRatio = 0.43;
   const rows = Math.max(24, Math.round(COLS * glyphRatio / (cropWidth / cropHeight)));
   const resized = await sharp(image)
     .rotate()
@@ -42,7 +43,7 @@ export async function createAsciiPortrait(): Promise<string[]> {
     .greyscale()
     .normalize()
     .resize({ width: COLS, height: rows, fit: "fill", kernel: "lanczos3" })
-    .linear(1.08, -12)
+    .linear(1.14, -18)
     .raw()
     .toBuffer({ resolveWithObject: true });
   const output: string[] = [];
@@ -83,11 +84,11 @@ export function heroSvg(rows: string[]): string {
     '<text class="mono rise" x="54" y="254" font-size="10" letter-spacing=".45" fill="' +
       COLORS.secondary + '" style="animation-delay:.42s">kolkata, india — learn · build · evolve</text>'
   ];
-  const fontSize = 6.2;
-  const lineHeight = 4.5;
+  const fontSize = 6.7;
+  const lineHeight = 4.45;
   const portraitWidth = COLS * fontSize * 0.62;
-  const x = 680 - portraitWidth / 2;
-  const startY = Math.max(51, (HEIGHT - rows.length * lineHeight) / 2 + fontSize);
+  const x = 660 - portraitWidth / 2;
+  const startY = Math.max(40, (HEIGHT - rows.length * lineHeight) / 2 + fontSize);
   rows.forEach((row, index) => {
     parts.push('<text class="portrait-row" xml:space="preserve" x="' + x.toFixed(2) + '" y="' +
       (startY + index * lineHeight).toFixed(2) + '" font-family="' + FONT.mono + '" font-size="' +
