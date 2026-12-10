@@ -56,7 +56,7 @@ async function main(): Promise<void> {
     if (!EXPECTED_SVGS.includes(imagePath)) throw new Error("Unexpected README SVG path: " + imagePath);
     await readFile(resolve(assetDir, imagePath));
   }
-  if (imagePaths.length !== 11) throw new Error("README must use all ten SVG assets.");
+  if (imagePaths.length !== 11) throw new Error("README must use all eleven SVG assets.");
   for (const link of EXPECTED_LINKS) {
     if (!readme.includes(link)) throw new Error("README is missing project link: " + link);
   }
@@ -73,15 +73,19 @@ async function main(): Promise<void> {
       dataset.totalContributions !== calculatedTotal) {
     throw new Error("Contribution data did not pass the identity, coverage, and total checks.");
   }
-  const suppliedAvatar = await sharp(await readFile(resolve(assetDir, "avatar.jpg"))).metadata();
-  if (suppliedAvatar.format !== "jpeg" || !suppliedAvatar.width || !suppliedAvatar.height) {
-    throw new Error("Supplied avatar is not a valid JPEG image.");
+  const suppliedAvatar = await sharp(await readFile(resolve(assetDir, "avatar.png"))).metadata();
+  if (suppliedAvatar.format !== "png" || !suppliedAvatar.width || !suppliedAvatar.height) {
+    throw new Error("Supplied avatar is not a valid PNG image.");
+  }
+  const hero = await readFile(resolve(assetDir, "hero.svg"), "utf8");
+  if (!hero.includes('href="avatar.png"')) {
+    throw new Error("Generated hero does not reference the supplied avatar image.");
   }
   const cachedAvatar = await sharp(await readFile(resolve(ROOT, "data", "avatar.png"))).metadata();
   if (cachedAvatar.format !== "png" || !cachedAvatar.width || !cachedAvatar.height) {
     throw new Error("Cached GitHub avatar is not a valid PNG.");
   }
-  console.log("Validated ten SVG files, README links, project URLs, real contribution totals, and both avatar images.");
+  console.log("Validated eleven SVG files, README links, project URLs, real contribution totals, and both avatar images.");
 }
 
 main().catch((error: unknown) => {
