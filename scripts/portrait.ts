@@ -8,7 +8,7 @@ const COLS = 90;
 const RAMP = " .,:-=+*#%@";
 
 export async function createAsciiPortrait(): Promise<string[]> {
-  const image = await readFile(resolve(process.cwd(), "data", "avatar.png"));
+  const image = await readFile(resolve(process.cwd(), "assets", "avatar.jpg"));
   const source = await sharp(image).rotate().removeAlpha().greyscale().raw().toBuffer({ resolveWithObject: true });
   const pixels = source.data;
   let minX = source.info.width;
