@@ -4,7 +4,7 @@ import { analyzeContributions } from "./analytics.js";
 import { activitySvg, identityCards, projectCards, projectsHeadingSvg } from "./cards.js";
 import { calendarSvg } from "./contributions.js";
 import { refreshGitHubData } from "./github.js";
-import { heroSvg, createAsciiPortrait } from "./portrait.js";
+import { heroSvg, readAvatarPath } from "./portrait.js";
 import type { ContributionDataset } from "./types.js";
 
 async function main(): Promise<void> {
@@ -13,12 +13,12 @@ async function main(): Promise<void> {
     await readFile(resolve(process.cwd(), "data", "contributions.json"), "utf8")
   ) as ContributionDataset;
   const summary = analyzeContributions(dataset);
-  const portrait = await createAsciiPortrait();
+  const avatarPath = await readAvatarPath();
   const assets = resolve(process.cwd(), "assets");
   await mkdir(assets, { recursive: true });
 
   const generated: Record<string, string> = {
-    "hero.svg": heroSvg(portrait),
+    "hero.svg": heroSvg(avatarPath),
     "contributions.svg": calendarSvg(dataset),
     "activity.svg": activitySvg(summary, dataset),
     ...identityCards(),
