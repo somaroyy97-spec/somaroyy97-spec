@@ -1,0 +1,50 @@
+name: Update animated profile
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check generator
+        run: npm run check
+
+      - name: Refresh profile data and render SVGs
+        run: npm run generate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Validate generated profile
+        run: npm run validate
+
+      - name: Commit generated changes when needed
+        run: |
+          git add README.md assets data/avatar.png data/contributions.json
+          if git diff --cached --quiet; then
+            echo "Generated profile is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh animated profile data"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
