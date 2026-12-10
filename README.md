@@ -38,13 +38,13 @@
 
 <br/><br/>
 
-<a href="https://github.com/somaroyy97-spec">G I T H U B</a>
-&nbsp;&nbsp; / &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/soma-roy009/">L I N K E D I N</a>
-&nbsp;&nbsp; / &nbsp;&nbsp;
-<a href="mailto:somaroyy97@gmail.com">E M A I L</a>
-&nbsp;&nbsp; / &nbsp;&nbsp;
-<a href="https://linktr.ee/somaroyy"><img src="https://cdn.simpleicons.org/linktree/FFFFFF" width="16" height="16" alt="Linktree logo"/> L I N K T R E E</a>
+<a href="https://github.com/somaroyy97-spec" title="GitHub"><img src="https://cdn.simpleicons.org/github/FFFFFF" width="22" height="22" alt="GitHub"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/soma-roy009/" title="LinkedIn"><img src="https://cdn.simpleicons.org/linkedin/FFFFFF" width="22" height="22" alt="LinkedIn"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="mailto:somaroyy97@gmail.com" title="Email"><img src="https://cdn.simpleicons.org/gmail/FFFFFF" width="22" height="22" alt="Email"/></a>
+&nbsp;&nbsp;&nbsp;
+<a href="https://linktr.ee/somaroyy" title="Linktree"><img src="https://cdn.simpleicons.org/linktree/FFFFFF" width="22" height="22" alt="Linktree"/></a>
 
 <br/><br/>
 
