@@ -40,7 +40,7 @@
 
 <a href="https://github.com/somaroyy97-spec" title="GitHub"><img src="https://cdn.simpleicons.org/github/FFFFFF" width="22" height="22" alt="GitHub"/></a>
 &nbsp;&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/soma-roy009/" title="LinkedIn"><img src="https://cdn.simpleicons.org/linkedin/FFFFFF" width="22" height="22" alt="LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/soma-roy009/" title="LinkedIn"><img src="./assets/linkedin.svg" width="22" height="22" alt="LinkedIn"/></a>
 &nbsp;&nbsp;&nbsp;
 <a href="mailto:somaroyy97@gmail.com" title="Email"><img src="https://cdn.simpleicons.org/gmail/FFFFFF" width="22" height="22" alt="Email"/></a>
 &nbsp;&nbsp;&nbsp;
