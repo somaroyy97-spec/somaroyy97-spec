@@ -1,12 +1,17 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import sharp from "sharp";
 import { cardSurface, COLORS, escapeXml, svgDocument } from "./design-tokens.js";
 
 const HEIGHT = 260;
 
 export async function readAvatarPath(): Promise<string> {
-  await readFile(resolve(process.cwd(), "assets", "avatar.png"));
-  return "avatar.png";
+  const original = await readFile(resolve(process.cwd(), "assets", "avatar.png"));
+  const embedded = await sharp(original)
+    .resize({ width: 900, withoutEnlargement: true })
+    .jpeg({ quality: 90 })
+    .toBuffer();
+  return "data:image/jpeg;base64," + embedded.toString("base64");
 }
 
 export function heroSvg(avatarPath: string): string {
@@ -33,3 +38,4 @@ export function heroSvg(avatarPath: string): string {
   return svgDocument("Soma Roy — Student Developer", HEIGHT, parts.join(""),
     ["serif", "serifItalic", "sans", "mono"]);
 }
+  
