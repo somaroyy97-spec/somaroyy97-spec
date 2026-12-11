@@ -78,8 +78,8 @@ async function main(): Promise<void> {
     throw new Error("Supplied avatar is not a valid PNG image.");
   }
   const hero = await readFile(resolve(assetDir, "hero.svg"), "utf8");
-  if (!hero.includes('href="avatar.png"')) {
-    throw new Error("Generated hero does not reference the supplied avatar image.");
+  if (!hero.includes('data:image/jpeg;base64,')) {
+    throw new Error("Generated hero does not embed the supplied avatar image.");
   }
   const cachedAvatar = await sharp(await readFile(resolve(ROOT, "data", "avatar.png"))).metadata();
   if (cachedAvatar.format !== "png" || !cachedAvatar.width || !cachedAvatar.height) {
